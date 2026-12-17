@@ -1,6 +1,7 @@
 name: build
 on:
   push:
+    branches: [main]
     tags: ["v*"]
   workflow_dispatch:
 permissions:
@@ -21,6 +22,9 @@ jobs:
           name: NovaOptimizer_Setup
           path: dist/NovaOptimizer_Setup.exe
       - if: startsWith(github.ref, 'refs/tags/')
-        run: gh release create "$env:GITHUB_REF_NAME" dist/NovaOptimizer_Setup.exe --generate-notes
+        run: |
+          gh release view "$env:GITHUB_REF_NAME" *> $null
+          if ($LASTEXITCODE -eq 0) { gh release upload "$env:GITHUB_REF_NAME" dist/NovaOptimizer_Setup.exe --clobber }
+          else { gh release create "$env:GITHUB_REF_NAME" dist/NovaOptimizer_Setup.exe --generate-notes }
         env:
           GH_TOKEN: ${{ github.token }}
