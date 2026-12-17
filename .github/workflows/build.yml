@@ -1,0 +1,26 @@
+name: build
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - run: python -m PyInstaller --noconfirm --onefile --windowed --uac-admin --icon assets\icon.ico --add-data "web;web" --name NovaOptimizer main.py
+      - run: python -m PyInstaller --noconfirm --onefile --windowed --uac-admin --icon assets\icon.ico --add-data "web;web" --add-data "dist\NovaOptimizer.exe;." --name NovaOptimizer_Setup installer.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NovaOptimizer_Setup
+          path: dist/NovaOptimizer_Setup.exe
+      - if: startsWith(github.ref, 'refs/tags/')
+        run: gh release create "$env:GITHUB_REF_NAME" dist/NovaOptimizer_Setup.exe --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
