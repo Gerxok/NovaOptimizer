@@ -2,7 +2,6 @@ name: build
 on:
   push:
     branches: [main]
-    tags: ["v*"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -17,14 +16,18 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - run: python -m PyInstaller --noconfirm --onefile --windowed --uac-admin --icon assets\icon.ico --add-data "web;web" --name NovaOptimizer main.py
       - run: python -m PyInstaller --noconfirm --onefile --windowed --uac-admin --icon assets\icon.ico --add-data "web;web" --add-data "dist\NovaOptimizer.exe;." --name NovaOptimizer_Setup installer.py
+      - run: (Get-FileHash dist\NovaOptimizer_Setup.exe -Algorithm SHA256).Hash.ToLower() | Out-File -Encoding ascii -NoNewline dist\NovaOptimizer_Setup.exe.sha256
       - uses: actions/upload-artifact@v4
         with:
           name: NovaOptimizer_Setup
           path: dist/NovaOptimizer_Setup.exe
-      - if: startsWith(github.ref, 'refs/tags/')
+      - if: github.ref == 'refs/heads/main'
         run: |
-          gh release view "$env:GITHUB_REF_NAME" *> $null
-          if ($LASTEXITCODE -eq 0) { gh release upload "$env:GITHUB_REF_NAME" dist/NovaOptimizer_Setup.exe --clobber }
-          else { gh release create "$env:GITHUB_REF_NAME" dist/NovaOptimizer_Setup.exe --generate-notes }
+          $version = python -c "from version import VERSION; print(VERSION)"
+          gh release view "v$version" *> $null
+          if ($LASTEXITCODE -ne 0) {
+            python .github/release_notes.py $version
+            gh release create "v$version" dist/NovaOptimizer_Setup.exe dist/NovaOptimizer_Setup.exe.sha256 --target $env:GITHUB_SHA --title "NovaOptimizer $version" --notes-file notes.md
+          }
         env:
           GH_TOKEN: ${{ github.token }}

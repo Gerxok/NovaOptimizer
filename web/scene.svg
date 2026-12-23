@@ -5,7 +5,7 @@
 <radialGradient id="glow"><stop offset="0" stop-color="#C5D1DD" stop-opacity=".28"/><stop offset="1" stop-color="#C5D1DD" stop-opacity="0"/></radialGradient>
 </defs>
 <rect width="1600" height="1000" fill="url(#sky)"/>
-<circle cx="1120" cy="250" r="190" fill="url(#glow)"/><circle cx="1120" cy="250" r="44" fill="#C5D1DD"/>
+
 <path fill="#4a6075" d="M0 660 190 560 300 615 470 505 640 640 820 570 960 650 1180 520 1330 610 1450 555 1600 630V760H0Z"/>
 <path fill="#6d8398" d="M250 750 640 410 1030 750Z"/><path fill="#3A4F62" d="M640 410 1030 750H720Z"/>
 <path fill="#C5D1DD" d="M640 410 737 495 697 484 668 516 634 482 596 512 578 493 543 495Z"/><path fill="#858E99" d="M640 410 737 495 697 484 668 516 648 496Z"/>

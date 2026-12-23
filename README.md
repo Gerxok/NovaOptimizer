@@ -18,6 +18,7 @@ The interface is built with HTML/CSS (pywebview) in the Arctic Stillness palette
 - **PC analysis:** hardware, power plan, heaviest processes, before/after comparison.
 - **Drivers:** device scan with status, search and filters, links to NVIDIA, AMD and Intel.
 - **Cleanup:** disk usage tree, four modes (light, normal, aggressive, NTFS compression), protection for critical system paths.
+- **Updates:** the app checks GitHub releases, shows what changed and installs the new version after verifying its checksum.
 - **History and undo:** every change is backed up, so you can revert one tweak or all of them. Actions are logged.
 - **Languages:** Russian and English.
 
