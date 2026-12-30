@@ -46,7 +46,9 @@ py -m PyInstaller --noconfirm --onefile --windowed --uac-admin --icon assets\ico
 
 Результат: `dist\NovaOptimizer_Setup.exe`. Запуск без сборки: `py main.py`.
 
-Тег вида `v1.0.0` запускает сборку на GitHub Actions и прикрепляет установщик к релизу.
+## Выпуск версии
+
+Увеличьте `VERSION` в `version.py` и добавьте в `CHANGELOG.md` раздел `## X.Y.Z` с блоками `### English` и `### Русский`. Пуш в `main` собирает установщик на GitHub Actions и публикует релиз `vX.Y.Z` с установщиком, файлом SHA-256 и этими заметками. Установленные копии программы находят обновление сами.
 
 ## Удаление
 
