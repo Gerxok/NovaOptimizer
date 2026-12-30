@@ -85,7 +85,6 @@ def _delivery():
     ]
 
 
-# id, name (ru, en), risk level, folders, services to stop
 JUNK = [
     ("temp", ("Временные файлы пользователя", "User temporary files"), 0, lambda: [(E("TEMP"), "*", 24)], ()),
     (

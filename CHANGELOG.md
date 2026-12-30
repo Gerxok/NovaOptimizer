@@ -1,3 +1,17 @@
+## 1.1.1
+
+### English
+
+**Fixed**
+- Updating now installs over the folder the app is running from, so no second copy appears when it was installed outside Program Files.
+- Updates from installs made before 1.1.0 keep their original folder.
+
+### Русский
+
+**Исправлено**
+- Обновление ставится в ту папку, откуда запущено приложение, поэтому второй копии не появляется, если оно было установлено не в Program Files.
+- Обновление установок, сделанных до версии 1.1.0, сохраняет их исходную папку.
+
 ## 1.1.0
 
 ### English

@@ -16,6 +16,7 @@ from webhost import elevate, show
 APP, EXE = "NovaOptimizer", "NovaOptimizer.exe"
 PAYLOAD = os.path.join(getattr(sys, "_MEIPASS", os.path.join(os.path.dirname(os.path.abspath(__file__)), "dist")), EXE)
 UPDATE = "--update" in sys.argv
+HERE = sys.argv[sys.argv.index("--dir") + 1] if "--dir" in sys.argv[:-1] else ""
 PF = os.environ.get("ProgramFiles", r"C:\Program Files")
 
 
@@ -55,7 +56,7 @@ class SetupApi:
     def defaults(self):
         config = si.load("config.json", {})
         return {
-            "path": config.get("install_dir") or os.path.join(PF, APP),
+            "path": HERE or config.get("install_dir") or os.path.join(PF, APP),
             "update": UPDATE,
             "lang": config.get("lang", "ru"),
             "version": VERSION,

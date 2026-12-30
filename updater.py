@@ -73,4 +73,6 @@ def download(info, progress):
 
 
 def launch(setup):
-    subprocess.Popen([setup, "--update"], env={**os.environ, "PYINSTALLER_RESET_ENVIRONMENT": "1"})
+    folder = os.path.dirname(sys.executable) if getattr(sys, "frozen", False) else ""
+    args = [setup, "--update"] + (["--dir", folder] if folder else [])
+    subprocess.Popen(args, env={**os.environ, "PYINSTALLER_RESET_ENVIRONMENT": "1"})

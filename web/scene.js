@@ -6,7 +6,6 @@ const size = (n) => (n >= 2 ** 30 ? (n / 2 ** 30).toFixed(2) + " GB" : (n / 2 **
 const ready = (fn) =>
   window.pywebview && window.pywebview.api ? fn() : window.addEventListener("pywebviewready", fn, { once: true });
 
-// snow
 (() => {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const c = document.createElement("canvas");
